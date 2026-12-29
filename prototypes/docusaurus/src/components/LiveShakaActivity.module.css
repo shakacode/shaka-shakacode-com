@@ -34,7 +34,7 @@
   height: 1.75rem;
   border-radius: 50%;
   background: var(--ifm-color-primary);
-  color: var(--ifm-color-white);
+  color: var(--ifm-background-color);
   font-weight: 700;
 }
 
@@ -65,7 +65,7 @@
 .tabs button[aria-pressed='true'] {
   border-color: var(--ifm-color-primary);
   background: var(--ifm-color-primary);
-  color: var(--ifm-color-white);
+  color: var(--ifm-background-color);
 }
 
 .list {

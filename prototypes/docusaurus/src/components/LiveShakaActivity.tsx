@@ -1,4 +1,4 @@
-import {useEffect, useState, type ReactNode} from 'react';
+import {useEffect, useRef, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 
 import {COMMITS_API, mergedPulls, parseCommits, searchApi, timeAgo} from '../lib/shakaActivity.mjs';
@@ -103,12 +103,28 @@ function CommitList({commits}: {commits: Commit[]}): ReactNode {
   );
 }
 
-export default function LiveShakaActivity(): ReactNode {
+export default function LiveShakaActivity({compact = false}: {compact?: boolean}): ReactNode {
+  const container = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(!compact);
   const [view, setView] = useState<View>('pulls');
   const [activity, setActivity] = useState<Activity | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    if (visible) return;
+    if (!window.IntersectionObserver) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setVisible(true);
+    }, {rootMargin: '400px'});
+    observer.observe(container.current!);
+    return () => observer.disconnect();
+  }, [visible]);
+
+  useEffect(() => {
+    if (!visible) return;
     const cached = readCache();
     if (cached) {
       setActivity(cached);
@@ -124,10 +140,10 @@ export default function LiveShakaActivity(): ReactNode {
     return () => {
       active = false;
     };
-  }, []);
+  }, [visible]);
 
   return (
-    <div className={styles.activity}>
+    <div ref={container} className={styles.activity}>
       <ol className={styles.steps} aria-label="How to read a Shaka PR">
         {readingSteps.map((step, index) => (
           <li key={step.label}>
@@ -148,8 +164,8 @@ export default function LiveShakaActivity(): ReactNode {
         </div>
 
         <div aria-live="polite">
-          {activity && view === 'pulls' && <PullList pulls={activity.pulls} />}
-          {activity && view === 'commits' && <CommitList commits={activity.commits} />}
+          {activity && view === 'pulls' && <PullList pulls={compact ? activity.pulls.slice(0, 3) : activity.pulls} />}
+          {activity && view === 'commits' && <CommitList commits={compact ? activity.commits.slice(0, 3) : activity.commits} />}
           {!activity && !failed && <p className={styles.status}>Loading the latest activity from GitHub…</p>}
           {failed && (
             <p className={styles.status}>

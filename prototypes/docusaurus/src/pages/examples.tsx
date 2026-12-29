@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import {useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import Layout from '@theme/Layout';
@@ -49,6 +49,7 @@ const stackRepos = [
 ];
 
 export default function Examples(): ReactNode {
+  const [split, setSplit] = useState(50);
   return (
     <Layout
       title="Examples"
@@ -105,26 +106,24 @@ export default function Examples(): ReactNode {
 
           <h3>Before and after</h3>
           <p>On the starting branch, the dashboard had no Navigation lab link.</p>
-          <div className={styles.comparison}>
-            <figure>
-              <img
-                src={dashboardBefore}
-                alt="Dashboard header before the change, without a Navigation lab link"
-                width="1280"
-                height="170"
-              />
-              <figcaption>Before · dashboard header</figcaption>
-            </figure>
-            <figure>
-              <img
-                src={dashboardAfter}
-                alt="Dashboard header after the change, with a Navigation lab link"
-                width="1280"
-                height="170"
-              />
-              <figcaption>After · Navigation lab link added</figcaption>
-            </figure>
-          </div>
+          <figure className={styles.comparison}>
+            <div className={styles.overlay}>
+              <img src={dashboardAfter} width="1280" height="170" alt="After adding the Navigation lab link"/>
+              <img src={dashboardBefore} width="1280" height="170" alt="Before, without the link"
+                style={{clipPath: `inset(0 ${100 - split}% 0 0)`}}/>
+              {split > 0 && split < 100 && (
+                <span aria-hidden="true" style={{left: `${split}%`}}>↔</span>
+              )}
+              <input type="range" aria-label="Compare dashboard headers" value={split}
+                aria-valuetext={`${split}% before, ${100 - split}% after`}
+                onChange={event => setSplit(event.target.valueAsNumber)} />
+            </div>
+            <figcaption>
+              <button type="button" onClick={() => setSplit(100)}>Show before</button>
+              Drag to compare
+              <button type="button" onClick={() => setSplit(0)}>Show after</button>
+            </figcaption>
+          </figure>
 
           <h3>The new experience</h3>
           <p>

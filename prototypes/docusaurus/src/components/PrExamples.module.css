@@ -108,3 +108,24 @@
     padding: 1.25rem;
   }
 }
+
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.views button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: .55rem .9rem;
+  border-radius: 2rem;
+}
+
+.views [aria-pressed='true'] {
+  background: var(--ifm-color-content);
+  color: var(--ifm-background-color);
+}

@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import {useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
@@ -83,9 +83,16 @@ function PrExample({example}: {example: (typeof examples)[number]}): ReactNode {
 }
 
 export default function PrExamples(): ReactNode {
+  const [selected, setSelected] = useState(0);
   return (
     <div className={styles.examples}>
-      {examples.map((example) => <PrExample key={example.id} example={example} />)}
+      <div className={styles.views} role="group" aria-label="Choose an annotated example">
+        {['Description', 'Code review', 'Walkthrough'].map((label, index) => (
+          <button key={label} type="button" aria-pressed={selected === index}
+            onClick={() => setSelected(index)}>{label}</button>
+        ))}
+      </div>
+      <PrExample example={examples[selected]} />
       <p className={styles.archiveNote}>
         All three samples come from PR #1149 at 480bc69. The description was captured
         November 13, 2026, and the review and walkthrough November 20, 2026 (Hawaii time).
