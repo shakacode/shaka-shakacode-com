@@ -35,9 +35,9 @@ export default function Home(): ReactNode {
       title="Give your coding agent a task. Get a PR that makes the intent and evidence easy to review."
       description="Shaka guides coding agents through your repository’s checks, independent review, and a clear GitHub handoff. Open source, for developers and growing projects.">
       <header className={styles.hero}>
-        <Swell />
         <div className={clsx('container', styles.heroGrid)}>
-          <div>
+          <div className={styles.pitch}>
+            <Swell />
             <p className={styles.eyebrow}>Open source coding agent skill</p>
             <h1 className={styles.heroTitle}>Your agent’s PR.<br /><span>Your call.</span></h1>
             <p className={styles.heroLead}>
@@ -134,19 +134,6 @@ export default function Home(): ReactNode {
           </div>
         </section>
 
-        <section className={clsx('container', styles.section)}>
-          <p className={styles.eyebrow}>Live on GitHub</p>
-          <h2>Watch Shaka build Shaka.</h2>
-          <LiveShakaActivity compact />
-          <div className={styles.evidenceLinks}>
-            <Link to="/examples#live">Browse live Shaka PRs →</Link>
-            <Link to="/docs/pr-verification#improve-the-process-over-time">Use PRs to improve future work →</Link>
-          </div>
-          <p className={styles.sectionNote}>
-            In regular retrospectives, review completed PRs, token use, and timing to improve future work.
-          </p>
-        </section>
-
         <section className={clsx(styles.section, styles.alt)} aria-labelledby="start">
           <div className={clsx('container', styles.split)}>
             <div>
@@ -170,6 +157,19 @@ export default function Home(): ReactNode {
             </div>
             <Install />
           </div>
+        </section>
+
+        <section className={clsx('container', styles.section)}>
+          <p className={styles.eyebrow}>Live on GitHub</p>
+          <h2>Watch Shaka build Shaka.</h2>
+          <LiveShakaActivity compact />
+          <div className={styles.evidenceLinks}>
+            <Link to="/examples#live">Browse live Shaka PRs →</Link>
+            <Link to="/docs/pr-verification#improve-the-process-over-time">Use PRs to improve future work →</Link>
+          </div>
+          <p className={styles.sectionNote}>
+            In regular retrospectives, review completed PRs, token use, and timing to improve future work.
+          </p>
         </section>
       </main>
     </Layout>

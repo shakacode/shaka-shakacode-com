@@ -392,10 +392,11 @@
     font-size: .87rem;
   }
 
+  .pitch { position: relative; }
+
   .wave {
-    top: 20rem;
+    inset: auto -1rem -11rem auto;
     height: 16rem;
-    left: auto;
     width: 38rem;
     mask-image: linear-gradient(90deg, transparent 72%, #000);
   }

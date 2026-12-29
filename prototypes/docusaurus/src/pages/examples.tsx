@@ -49,7 +49,7 @@ const stackRepos = [
 ];
 
 export default function Examples(): ReactNode {
-  const [split, setSplit] = useState(50);
+  const [split, setSplit] = useState(40);
   return (
     <Layout
       title="Examples"
