@@ -98,7 +98,7 @@ export default function Home(): ReactNode {
               <Heading as="h2" id="t3-code">Start at your desk. Review from your phone.</Heading>
               <p className={styles.sectionLead}>
                 Give Codex or Claude Code a task in T3 Code. Open the PR from the same thread
-                on your phone, check the test results and ask for changes. By default, you
+                on your connected phone, check the test results and ask for changes. By default, you
                 decide when to merge.
               </p>
               <Link className="button button--primary" to={t3Guide}>Try Shaka in T3 Code →</Link>
@@ -106,10 +106,10 @@ export default function Home(): ReactNode {
             <div className={styles.card}>
               <h3>Want more than one reviewer?</h3>
               <p>
-                Add <code>with council</code> when you start a task. With your consent,
-                reviewers from different AI providers check the same commit.
+                Add <code>with council</code> when you start a task. On eligible projects,
+                reviewers from different AI providers check the same commit with your consent.
               </p>
-              <Link to="/docs/t3-review-council#what-you-give-up">See what reviewers can access →</Link>
+              <Link to="/docs/t3-review-council#what-you-give-up">Check eligibility and reviewer access →</Link>
             </div>
           </div>
         </section>
