@@ -1,6 +1,7 @@
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
+import {useLatestVersion} from '@docusaurus/plugin-content-docs/client';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import PrExamples, {SAMPLE_PR_URL} from '../components/PrExamples';
@@ -23,6 +24,10 @@ const prAnswers = [
 ];
 
 export default function Home(): ReactNode {
+  // The site can build against an older Shaka checkout while the guide ships.
+  const t3Guide = useLatestVersion(undefined).docs.find(doc => doc.id === 't3-code')?.path
+    ?? '/docs/coding-agents#t3-code';
+
   return (
     <Layout
       title="Give your coding agent a task. Get a PR that makes the intent and evidence easy to review."
@@ -48,7 +53,8 @@ export default function Home(): ReactNode {
                 See real PR examples
               </Link>
             </div>
-            <p>
+            <p className={clsx(styles.evidenceLinks, 'margin-top--md')}>
+              <Link to="#t3-code"><strong>Use Shaka in T3 Code ↓</strong></Link>
               <Link href="https://www.youtube.com/watch?v=T6Fstx2fGJI">
                 Watch the 52-second demo →
               </Link>
@@ -85,6 +91,29 @@ export default function Home(): ReactNode {
       </header>
 
       <main>
+        <section className={clsx(styles.section, styles.alt)} aria-labelledby="t3-code">
+          <div className={clsx('container', styles.heroGrid)}>
+            <div>
+              <p className={styles.eyebrow}>Shaka in T3 Code</p>
+              <Heading as="h2" id="t3-code">Start at your desk. Review from your phone.</Heading>
+              <p className={styles.sectionLead}>
+                Give Codex or Claude Code a task in T3 Code. Open the PR from the same thread
+                on your phone, check the test results and ask for changes. By default, you
+                decide when to merge.
+              </p>
+              <Link className="button button--primary" to={t3Guide}>Try Shaka in T3 Code →</Link>
+            </div>
+            <div className={styles.card}>
+              <h3>Want more than one reviewer?</h3>
+              <p>
+                Add <code>with council</code> when you start a task. With your consent,
+                reviewers from different AI providers check the same commit.
+              </p>
+              <Link to="/docs/t3-review-council#what-you-give-up">See what reviewers can access →</Link>
+            </div>
+          </div>
+        </section>
+
         <section className={styles.section} id="pr-answers">
           <div className="container">
             {/* Keep legacy Agent Workflows verification links useful after the domain redirect. */}
