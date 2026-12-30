@@ -46,7 +46,7 @@ export default function Home(): ReactNode {
           <div>
             <p className={styles.eyebrow} id="verification">Inside an evidence packet</p>
             <h2>27 Playwright tests passed.<br />Would you merge?</h2>
-            <p>The new Navigation Lab could show stale project details after an edit. The fix worked on desktop and mobile.</p>
+            <p>After a project rename, the new Navigation Lab could still show the old name. The fix worked on desktop and mobile.</p>
             <p><strong>Why wait?</strong> A dependency audit failed on both the PR and main. The author asked to merge the dependency fix first.</p>
           </div>
           <div>
@@ -56,38 +56,42 @@ export default function Home(): ReactNode {
             </div>
             <ul>
               <li><Link href={navigationPR}>Tests</Link> The regression test failed before the fix and passed after.</li>
-              <li><Link href={`${navigationPR}#issuecomment-5904788065`}>Screenshots</Link> Compare the same edit before and after.</li>
+              <li><Link href={`${navigationPR}#issuecomment-5904788065`}>Screenshots</Link> Compare the project name before and after the fix.</li>
               <li><Link href={`${navigationPR}#issuecomment-5904849250`}>Manual checks</Link> 11 of 11 passed on the deployed preview.</li>
-              <li><Link href={`${navigationPR}#issuecomment-5904787001`}>Code review</Link> See what reviewers flagged, what changed and why.</li>
+              <li><Link href={`${navigationPR}#issuecomment-5904787001`}>Code review</Link> The reviewer saw only the diff. The author explained why two findings didn’t apply.</li>
             </ul>
           </div>
         </section>
         <section className={clsx(styles.section, styles.alt)}>
           <div className="container"><Workflow /></div>
         </section>
-        <section className={styles.section} aria-labelledby="t3-code">
+        <section className={clsx(styles.section, styles.t3)} aria-labelledby="t3-code">
           <div className={clsx('container', styles.split)}>
             <div>
-              <p className={styles.eyebrow}>Shaka in T3 Code</p>
-              <Heading as="h2" id="t3-code">Which PR needs you next?</Heading>
+              <Heading as="h2" id="t3-code">Shaka in <span>T3 Code</span></Heading>
               <p className={styles.sectionLead}>
-                When you have a dozen chats running across several machines in T3 Code,
-                scan each PR for Shaka’s recommendation, the risk, and what went
-                untested.
+                A dozen chats across several machines. <strong>Which PR needs you next?</strong>{' '}
+                Scan the risk and the gaps in each evidence packet. Ask for a missing test
+                right in the original chat.
               </p>
-              <p>
-                If all checks passed but nobody tested checkout on mobile, ask for that test
-                in the original chat before you merge.
-              </p>
-              <Link className="button button--primary" to={t3Guide}>Try Shaka in T3 Code →</Link>
-            </div>
-            <div className={styles.card}>
               <h3>Get a second opinion with Review Council</h3>
               <p>
                 Add <code>with council</code> when you start a task. On eligible projects,
                 reviewers from different AI providers check the same commit with your consent.
               </p>
-              <Link to="/docs/t3-review-council#what-you-give-up">Check eligibility and reviewer access →</Link>
+              <div className={styles.evidenceLinks}>
+                <Link className={styles.primary} to={t3Guide}>Try Shaka in T3 Code →</Link>
+                <Link to="/docs/t3-review-council#what-you-give-up">Check eligibility and reviewer access →</Link>
+              </div>
+            </div>
+            <div className={styles.thread}>
+              <p className={styles.eyebrow}>Example · Customer search</p>
+              <h3>Search no longer crashes. Does it find the right customer?</h3>
+              <p>The test passed because the search ran without an error. It never checked which names came back.</p>
+              <div className={styles.reply}>
+                <strong>Your reply in T3 Code</strong>
+                Show me a test that finds O'Brien and excludes a different customer.
+              </div>
             </div>
           </div>
         </section>
@@ -97,13 +101,16 @@ export default function Home(): ReactNode {
             <Heading as="h2" id="pr-examples">Read a Shaka pull request</Heading>
             <p className={styles.sectionLead}>
               Start with Intent. Does the change affect customers, admin staff, or only tests?
-            Check the risk, open findings, and what the tests actually covered. Ask for a{' '}
-            <Link to="/docs/pr-verification#walk-through-the-code-together">code walkthrough</Link> if you need more context.
-            By default, you decide when to merge. You can also{' '}
+              Check that the tests and review cover the commit you’re about to merge.
+              Ask for a <Link to="/docs/pr-verification#walk-through-the-code-together">code walkthrough</Link>{' '}
+              if you need more context.
+            </p>
+            <PrExamples />
+            <p className={styles.sectionNote}>
+              By default, you decide when to merge. You can also{' '}
               <Link to="/docs/working-with-shaka#choose-a-merge-policy">allow automatic merges</Link>{' '}
               for low-risk PRs within limits you set.
             </p>
-            <PrExamples />
             <p>
               <Link to="/examples#navigation-lab">See a before-and-after UI change →</Link>
             </p>

@@ -1,4 +1,4 @@
-.hero {
+.hero, .t3 {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -69,7 +69,7 @@
   white-space: nowrap;
 }
 
-.heroActions, .evidenceLinks, .risk, .agents, .agents span, .repo, .switcher {
+.heroActions, .evidenceLinks, .agents, .agents span, .repo, .switcher {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -84,19 +84,19 @@
   margin-top: 1.5rem;
 }
 
-.hero a {
+.hero a, .t3 a {
   color: inherit;
   font-weight: 600;
 }
 
-.hero .primary {
+.hero .primary, .t3 .primary {
   background: var(--mint);
   color: #072c25;
   padding: .85rem 1.4rem;
   border-radius: .6rem;
 }
 
-.hero .primary:hover {
+.hero .primary:hover, .t3 .primary:hover {
   background: #aeffdb;
   text-decoration: none;
 }
@@ -116,7 +116,7 @@
   font-size: .94rem;
 }
 
-.repo, .risk, .story figcaption {
+.repo, .scope, .story figcaption {
   font: 500 .84rem/1.5 var(--ifm-font-family-monospace);
 }
 
@@ -137,8 +137,29 @@
   letter-spacing: -.025em;
 }
 
-.risk {
-  margin: 1rem 0;
+.scope {
+  color: #c3d6d1;
+}
+
+.proof, .risk {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .2rem .6rem;
+  font-size: .85rem;
+  margin-block: .75rem;
+}
+
+.proof {
+  border-top: var(--rule);
+  padding-top: .7rem;
+  margin-top: 0;
+}
+
+.proof a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 .gap {
@@ -147,7 +168,7 @@
   padding: .55rem .8rem;
 }
 
-.gap strong, .risk span:first-child {
+.gap strong, .risk span {
   color: #ffca77;
 }
 
@@ -183,7 +204,7 @@
   margin-top: .85rem;
 }
 
-.answers strong, .gap strong, .workflow strong {
+.answers strong, .workflow strong {
   display: block;
 }
 
@@ -203,6 +224,13 @@
 
 .agents svg {
   font-size: 1.55rem;
+}
+
+.t3Link {
+  padding: .28rem .8rem;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  font-weight: 700;
 }
 
 .section {
@@ -275,7 +303,7 @@
   list-style: none;
 }
 
-.card, .workflow li {
+.workflow li {
   border-top: 2px solid var(--site-border-color);
   padding-top: 1.25rem;
   margin: 0;
@@ -327,6 +355,51 @@
 
 @media (prefers-reduced-motion: reduce) {
   .workflow button { display: none; }
+}
+
+.t3 h2 {
+  font-size: clamp(2.1rem, 4vw, 4rem);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1.5rem);
+}
+
+.t3 h2 span, .t3 .eyebrow, .t3 a:not(.primary), .reply strong {
+  color: var(--mint);
+}
+
+.t3 p:not(.eyebrow) {
+  color: #d7e6e3;
+}
+
+.t3 h3, .t3 h2 {
+  color: inherit;
+}
+
+.t3 code {
+  background: #ffffff14;
+  color: inherit;
+}
+
+.thread {
+  border: 1px solid #53716b;
+  border-radius: 1.2rem;
+  background: #102b29;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.thread h3 {
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  text-wrap: balance;
+}
+
+.reply {
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--mint);
+  background: #7af1bc0d;
+}
+
+.reply strong {
+  display: block;
+  margin-bottom: .25rem;
 }
 
 .story {
@@ -431,11 +504,12 @@
 }
 
 @media (max-width: 560px) {
-  .heroActions, .risk, .switcher {
+  .heroActions, .switcher {
     gap: .7rem;
     font-size: .87rem;
   }
 
+  .t3 h2 { font-size: clamp(2.1rem, 9.5vw, 3rem); }
   .packet { gap: .5rem; }
   .packet li { grid-template-columns: 7rem 1fr; font-size: .92rem; }
   .wave { display: none; }
@@ -446,6 +520,9 @@
   .desk h2 { margin-top: .8rem; }
   .answers { min-height: 0; padding-block: .75rem; }
   .hero .primary { padding: .75rem .95rem; }
-  .repo, .risk { font-size: .75rem; }
+  .repo, .risk, .proof, .scope { font-size: .75rem; }
+  .repo { padding-block: .7rem; }
+  .proof, .risk { margin-bottom: .55rem; }
+  .proof { padding-top: .5rem; }
   .agents { font-size: .9rem; }
 }

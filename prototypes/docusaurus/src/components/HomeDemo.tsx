@@ -18,7 +18,7 @@ export function AgentStrip(): ReactNode {
   return (
     <div className={styles.agents}>
       <span className={styles.eyebrow}>Works with</span>
-      <span><Link to="#t3-code">T3 Code ↓</Link></span>
+      <Link className={styles.t3Link} to="#t3-code">T3 Code ↓</Link>
       {agents.map(({name, Icon}) => <span key={name}><Icon aria-hidden="true" />{name}</span>)}
       <Link to="/docs/coding-agents">All agents →</Link>
     </div>
@@ -60,14 +60,14 @@ Use the latest stable release (1.0.0 or later). If none is published, install fr
 const panels = {
   Intent: [
     ['Why', 'Reviewers had to scroll between screenshots to see what moved.'],
-    ['Who’s affected', 'Two guides tell agents how to pair screenshots. A third shows reviewers what to expect.'],
+    ['Who’s affected', 'The guides ask agents to pair screenshots for side-by-side review.'],
   ],
   Verification: [
-    ['Validation passed', 'The package test passed with 406 assertions. Docs navigation also passed.'],
-    ['Why medium risk?', 'Agent instructions changed. Original images and manual checks are still required.'],
+    ['What passed', 'The package regression test and docs navigation check both passed.'],
+    ['What still needs a person', 'Reviewers still inspect the images. Both originals stay available.'],
   ],
   Review: [
-    ['Claude and Codex reviewed three commits', 'No open findings remained at 480bc69.'],
+    ['Claude and Codex reviewed three commits', 'Two findings led to fixes. The remaining findings were documented.'],
     ['Coverage limit', 'Neither reviewer could run the tests.'],
   ],
 };
@@ -81,10 +81,11 @@ export function ReviewDesk(): ReactNode {
           <circle cx="4" cy="4" r="2"/><circle cx="4" cy="16" r="2"/><circle cx="16" cy="16" r="2"/>
           <path d="M4 6v8m12 0V8q0-4-4-4H9m3-3L9 4l3 3"/>
         </svg>
-        shakacode/shaka
+        shakacode/shaka · 480bc69
         <Link href={SAMPLE_PR_URL}>PR #1149 ↗</Link>
       </div>
       <h2>Pair UI screenshots</h2>
+      <div className={styles.scope}>3 guides changed · +17 / −17 lines</div>
       <div className={styles.switcher} role="group" aria-label="Explore the PR">
         {Object.keys(panels).map(name => (
           <button key={name} type="button" aria-pressed={panel === name}
@@ -96,10 +97,14 @@ export function ReviewDesk(): ReactNode {
           <div key={title}><strong>{title}</strong>{text}</div>
         ))}
       </div>
-      <div className={styles.gap}>
-        <strong>Not verified</strong> The revised guide hadn’t been tried on a new UI change.
+      <div className={styles.proof}>
+        <span>406 assertions passed</span>
+        <Link href="https://github.com/shakacode/shaka/pull/1149#issuecomment-6819508032">0 open findings ↗</Link>
       </div>
-      <div className={styles.risk}><span>◉ Medium risk</span><span>Merge suggested</span></div>
+      <div className={styles.gap}>
+        <strong>Not verified</strong> — The revised guide hadn’t been tried on a new UI change.
+      </div>
+      <div className={styles.risk}><span>Medium risk · Agent guidance</span><strong>Merge suggested</strong></div>
       <Link className={styles.details} to="#pr-examples">See annotated PR #1149 ↓</Link>
     </article>
   );
