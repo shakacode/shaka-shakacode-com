@@ -63,8 +63,8 @@ export default function Home(): ReactNode {
           <p className={styles.eyebrow}>How to read a Shaka PR</p>
           <h2>“Fix order totals” could mean three different things.</h2>
           <p className={styles.sectionLead}>
-            Start with <strong>Intent</strong>. Find out who’s affected and why the change is needed. Then check
-            <strong>Verification</strong> for the evidence that matters.
+            Start with <strong>Intent</strong>. Find out who’s affected and why the change is needed.
+            Then check <strong>Verification</strong> for the evidence that matters.
           </p>
           <div className={styles.grid}>
             {impactExamples.map(({audience, problem, check}) => (
