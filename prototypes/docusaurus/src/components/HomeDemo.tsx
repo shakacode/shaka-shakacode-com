@@ -4,7 +4,7 @@ import Codex from '@lobehub/icons-static-svg/icons/codex.svg';
 import Claude from '@lobehub/icons-static-svg/icons/claude.svg';
 import Cursor from '@lobehub/icons-static-svg/icons/cursor.svg';
 import Antigravity from '@lobehub/icons-static-svg/icons/antigravity.svg';
-import {SAMPLE_PR_URL} from './PrExamples';
+import {samplePR} from './PrExamples';
 import styles from '../pages/index.module.css';
 
 const agents = [
@@ -59,16 +59,16 @@ Use the latest stable release (1.0.0 or later). If none is published, install fr
 
 const panels = {
   Intent: [
-    ['Why', 'Reviewers had to scroll between screenshots to see what moved.'],
-    ['Who’s affected', 'Two guides tell agents how to pair screenshots. A third shows reviewers what to expect.'],
+    ['Why', 'A clean review after a rebase could hide earlier findings.'],
+    ['Who’s affected', 'Maintainers can now see unresolved issues and missing Council reports.'],
   ],
   Verification: [
-    ['What passed', 'The package regression test and docs navigation check both passed.'],
-    ['What still needs a person', 'Reviewers still inspect the images. Both originals stay available.'],
+    ['Review history', 'Replaying archived comments brought both review rounds back.'],
+    ['Council summary', 'A trial with simulated GitHub comments passed 50 assertions.'],
   ],
   Review: [
-    ['Claude and Codex reviewed three commits', 'Two findings led to fixes. The remaining findings were documented.'],
-    ['Coverage limit', 'Neither reviewer could run the tests.'],
+    ['Claude and Codex · 7 rounds', 'Of 16 defects and risks, the team fixed 13 and dismissed 3.'],
+    ['Coverage limit', 'Both reviewers could read the code. Neither could run tests.'],
   ],
 };
 
@@ -81,11 +81,11 @@ export function ReviewDesk(): ReactNode {
           <circle cx="4" cy="4" r="2"/><circle cx="4" cy="16" r="2"/><circle cx="16" cy="16" r="2"/>
           <path d="M4 6v8m12 0V8q0-4-4-4H9m3-3L9 4l3 3"/>
         </svg>
-        shakacode/shaka · 480bc69
-        <Link href={SAMPLE_PR_URL}>PR #1149 ↗</Link>
+        shakacode/shaka · {samplePR.revision}
+        <Link href={samplePR.description}>PR #{samplePR.number} ↗</Link>
       </div>
-      <h2>Pair UI screenshots</h2>
-      <div className={styles.scope}>3 guides changed · +17 / −17 lines</div>
+      <h2>Preserve review history</h2>
+      <div className={styles.scope}>10 files changed · +386 / −59 lines</div>
       <div className={styles.switcher} role="group" aria-label="Explore the PR">
         {Object.keys(panels).map(name => (
           <button key={name} type="button" aria-pressed={panel === name}
@@ -98,14 +98,14 @@ export function ReviewDesk(): ReactNode {
         ))}
       </div>
       <div className={styles.proof}>
-        <span>406 assertions passed</span>
-        <Link href="https://github.com/shakacode/shaka/pull/1149#issuecomment-6819508032">0 open findings ↗</Link>
+        <span>50 assertions passed</span>
+        <Link href={samplePR.review}>0 open findings ↗</Link>
       </div>
       <div className={styles.gap}>
-        <strong>Not verified</strong> — The revised guide hadn’t been tried on a new UI change.
+        <strong>Not verified</strong> — The tests used simulated Council reports. No live Council ran.
       </div>
-      <div className={styles.risk}><span>Medium risk · Agent guidance</span><strong>Merge suggested</strong></div>
-      <Link className={styles.details} to="#pr-examples">See annotated PR #1149 ↓</Link>
+      <div className={styles.risk}><span>Medium risk · PR summaries</span><strong>Merge suggested</strong></div>
+      <Link className={styles.details} to="#pr-examples">See annotated PR #{samplePR.number} ↓</Link>
     </article>
   );
 }
