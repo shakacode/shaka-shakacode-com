@@ -4,24 +4,13 @@ import Link from '@docusaurus/Link';
 import {useLatestVersion} from '@docusaurus/plugin-content-docs/client';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
-import PrExamples, {SAMPLE_PR_URL} from '../components/PrExamples';
+import {AgentStrip, Install, ReviewDesk, Swell, Workflow} from '../components/HomeDemo';
+import LiveShakaActivity from '../components/LiveShakaActivity';
+import PrExamples from '../components/PrExamples';
 
 import styles from './index.module.css';
 
-const prAnswers = [
-  {
-    question: 'Is this the right change?',
-    answer: 'Intent explains why the change is needed, what it covers, and why it is safe. A risk level says how carefully to review and which code to read first. Ask the agent for a code walkthrough when you want the explanation linked to the code.',
-  },
-  {
-    question: 'What was proved, and what wasn’t?',
-    answer: 'Verification links to check results or names the commands that ran. It shows what remains unverified. UI changes include annotated screenshots and video when timing matters.',
-  },
-  {
-    question: 'What needs my decision?',
-    answer: 'Open review findings and decisions are visible in the PR. By default, you merge. You can also let the agent merge low-risk PRs within limits you set.',
-  },
-];
+const navigationPR = 'https://github.com/shakacode/react-on-rails-starter-tanstack/pull/235';
 
 export default function Home(): ReactNode {
   // The site can build against an older Shaka checkout while the guide ships.
@@ -30,115 +19,97 @@ export default function Home(): ReactNode {
 
   return (
     <Layout
-      title="Give your coding agent a task. Get a PR that makes the intent and evidence easy to review."
-      description="Shaka guides coding agents through your repository’s checks, independent review, and a clear GitHub handoff. Open source, for developers and growing projects.">
+      title="An evidence packet for your pull request"
+      description="See why a change was needed, who it affects, which tests ran and what remains unverified. Explore real Shaka pull requests, screenshots and code reviews.">
       <header className={styles.hero}>
         <div className={clsx('container', styles.heroGrid)}>
           <div>
-            <p className={styles.eyebrow}>Open source · Codex, Claude Code, Cursor and more</p>
-            <h1 className={styles.heroTitle}>
-              Give your coding agent a task.{' '}
-              <span className={styles.accent}>Get a PR that makes the intent and evidence easy to review.</span>
-            </h1>
+            <Swell />
+            <p className={styles.eyebrow}>Open source coding agent skill</p>
+            <h1 className={styles.heroTitle}>Your agent’s PR.<br /><span>Your call.</span></h1>
             <p className={styles.heroLead}>
-              Shaka is a skill for your coding agent. The PR shows what changed, which checks
-              ran, and what still needs your attention. In regular retrospectives, review completed
-              PRs, token use, and timing to improve future work.
+              Shaka turns your PR into an <strong>evidence packet</strong>. See why the change matters,
+              who it affects, and what’s still unverified.
             </p>
             <div className={styles.heroActions}>
-              <Link className="button button--primary button--lg" to="/docs/getting-started">
-                Get started
-              </Link>
-              <Link className="button button--secondary button--lg" to="#pr-examples">
-                See real PR examples
-              </Link>
+              <Link className={styles.primary} to="#start">Get started →</Link>
+              <Link href="https://www.youtube.com/watch?v=T6Fstx2fGJI">▷ Watch the 52-second demo</Link>
             </div>
-            <p className={clsx(styles.evidenceLinks, 'margin-top--md')}>
-              <Link to="#t3-code"><strong>Use Shaka in T3 Code ↓</strong></Link>
-              <Link href="https://www.youtube.com/watch?v=T6Fstx2fGJI">
-                Watch the 52-second demo →
-              </Link>
-            </p>
           </div>
-          <ol className={styles.flow} aria-label="How a task becomes a pull request">
-            <li className={styles.flowStep}>
-              <span className={styles.flowWho}>You</span>
-              <span className={styles.flowTitle}>Give a task</span>
-              <ul className={styles.flowPrompts} aria-label="Example prompts">
-                <li>
-                  <span className={styles.flowPromptLabel}>An issue number or URL</span>
-                  <code>/shaka 482</code>
-                </li>
-                <li>
-                  <span className={styles.flowPromptLabel}>Or a sentence</span>
-                  <code>/shaka Add CSV export to the orders page.</code>
-                </li>
-              </ul>
-            </li>
-            <li className={styles.flowStep}>
-              <span className={styles.flowWho}>Agent</span>
-              <span className={styles.flowTitle}>Build, verify, review</span>
-              <span className={styles.flowNote}>↻ Keeps going without repeated reminders</span>
-            </li>
-            <li className={clsx(styles.flowStep, styles.flowPr)}>
-              <span className={styles.flowWho}>You</span>
-              <span className={styles.flowTitle}>Review one clear PR</span>
-              <Link href={SAMPLE_PR_URL}>Read a real PR description →</Link>
-              <span className={styles.flowNote}>Merge, or send it back</span>
-            </li>
-          </ol>
+          <ReviewDesk />
         </div>
       </header>
 
       <main>
-        <section className={clsx(styles.section, styles.alt)} aria-labelledby="t3-code">
-          <div className={clsx('container', styles.heroGrid)}>
-            <div>
-              <p className={styles.eyebrow}>Shaka in T3 Code</p>
-              <Heading as="h2" id="t3-code">Start at your desk. Review from your phone.</Heading>
-              <p className={styles.sectionLead}>
-                Give Codex or Claude Code a task in T3 Code. Open the PR from the same thread
-                on your connected phone, check the test results and ask for changes. By default, you
-                decide when to merge.
-              </p>
-              <Link className="button button--primary" to={t3Guide}>Try Shaka in T3 Code →</Link>
+        <AgentStrip />
+        <section className={clsx('container', styles.section, styles.packet)} id="pr-answers">
+          <div>
+            <p className={styles.eyebrow} id="verification">Inside an evidence packet</p>
+            <h2>27 Playwright tests passed.<br />Would you merge?</h2>
+            <p>After a project rename, the new Navigation Lab could still show the old name. The fix worked on desktop and mobile.</p>
+            <p><strong>Why wait?</strong> A dependency audit failed on both the PR and main. The author asked to merge the dependency fix first.</p>
+          </div>
+          <div>
+            <div className={styles.packetSource}>
+              <Link href={navigationPR}>Navigation Lab · PR #235 ↗</Link>
+              <code>c1a8b75</code>
             </div>
-            <div className={styles.card}>
-              <h3>Want more than one reviewer?</h3>
+            <ul>
+              <li><Link href={navigationPR}>Tests</Link> The regression test failed before the fix and passed after.</li>
+              <li><Link href={`${navigationPR}#issuecomment-5904788065`}>Screenshots</Link> Compare the project name before and after the fix.</li>
+              <li><Link href={`${navigationPR}#issuecomment-5904849250`}>Manual checks</Link> 11 of 11 passed on the deployed preview.</li>
+              <li><Link href={`${navigationPR}#issuecomment-5904787001`}>Code review</Link> The reviewer saw only the diff. The author explained why two findings didn’t apply.</li>
+            </ul>
+          </div>
+        </section>
+        <section className={clsx(styles.section, styles.alt)}>
+          <div className="container"><Workflow /></div>
+        </section>
+        <section className={clsx(styles.section, styles.t3)} aria-labelledby="t3-code">
+          <div className={clsx('container', styles.split)}>
+            <div>
+              <Heading as="h2" id="t3-code">Shaka in <span>T3 Code</span></Heading>
+              <p className={styles.sectionLead}>
+                A dozen chats across several machines. <strong>Which PR needs you next?</strong>{' '}
+                Scan the risk and the gaps in each evidence packet. Ask for a missing test
+                right in the original chat.
+              </p>
+              <h3>Get a second opinion with Review Council</h3>
               <p>
                 Add <code>with council</code> when you start a task. On eligible projects,
                 reviewers from different AI providers check the same commit with your consent.
               </p>
-              <Link to="/docs/t3-review-council#what-you-give-up">Check eligibility and reviewer access →</Link>
+              <div className={styles.evidenceLinks}>
+                <Link className={styles.primary} to={t3Guide}>Try Shaka in T3 Code →</Link>
+                <Link to="/docs/t3-review-council#what-you-give-up">Check eligibility and reviewer access →</Link>
+              </div>
             </div>
-          </div>
-        </section>
-
-        <section className={styles.section} id="pr-answers">
-          <div className="container">
-            {/* Keep legacy Agent Workflows verification links useful after the domain redirect. */}
-            <span id="verification" className={styles.verificationAnchor} />
-            <h2>What’s in a Shaka PR?</h2>
-            <p className={styles.sectionLead}>
-              Assess the work without reconstructing an agent’s conversation.
-            </p>
-            <div className={styles.grid}>
-              {prAnswers.map((item) => (
-                <div key={item.question} className={styles.card}>
-                  <h3>{item.question}</h3>
-                  <p>{item.answer}</p>
-                </div>
-              ))}
+            <div className={styles.thread}>
+              <p className={styles.eyebrow}>Example · Customer search</p>
+              <h3>Search no longer crashes. Does it find the right customer?</h3>
+              <p>The test passed because the search ran without an error. It never checked which names came back.</p>
+              <div className={styles.reply}>
+                <strong>Your reply in T3 Code</strong>
+                Show me a test that finds O'Brien and excludes a different customer.
+              </div>
             </div>
           </div>
         </section>
 
         <section className={clsx(styles.section, styles.alt)} aria-labelledby="pr-examples">
           <div className="container">
-            <Heading as="h2" id="pr-examples">Real pull requests</Heading>
+            <Heading as="h2" id="pr-examples">Read a Shaka pull request</Heading>
+            <p className={styles.sectionLead}>
+              Start with Intent. Does the change affect customers, admin staff, or only tests?
+              Check that the tests and review cover the commit you’re about to merge.
+              Ask for a <Link to="/docs/pr-verification#walk-through-the-code-together">code walkthrough</Link>{' '}
+              if you need more context.
+            </p>
             <PrExamples />
             <p className={styles.sectionNote}>
-              <Link to="/examples#live">Browse live Shaka PRs →</Link>
+              By default, you decide when to merge. You can also{' '}
+              <Link to="/docs/working-with-shaka#choose-a-merge-policy">allow automatic merges</Link>{' '}
+              for low-risk PRs within limits you set.
             </p>
             <p>
               <Link to="/examples#navigation-lab">See a before-and-after UI change →</Link>
@@ -146,13 +117,11 @@ export default function Home(): ReactNode {
           </div>
         </section>
 
-        <section className={styles.section} id="evidence">
-          <div className="container">
-            <p className={styles.eyebrow}>Evidence from real use</p>
-            <h2>Finding a bug is only the first step.</h2>
-            <article className={styles.evidenceCard}>
-              <p className={styles.evidenceTag}>Case study</p>
-              <h3>An AI reviewer found two bugs. A developer merged anyway.</h3>
+        <section className={clsx(styles.section, styles.story)} id="evidence">
+          <div className={clsx('container', styles.split)}>
+            <article>
+              <p className={styles.eyebrow}>Case study</p>
+              <h2>An AI reviewer found two bugs. <em>A developer merged anyway.</em></h2>
               <p>
                 Two useful review comments went unanswered among 83 conversation items. See how
                 clearer summaries and follow-up can help a developer act on what matters.
@@ -160,32 +129,53 @@ export default function Home(): ReactNode {
               <div className={styles.evidenceLinks}>
                 <Link to="/case-studies/30-ai-assisted-commits">Read the case study →</Link>
                 <Link to="/case-studies">All case studies →</Link>
-                <Link to="/docs/pr-verification#improve-the-process-over-time">Use PRs to improve future work →</Link>
               </div>
             </article>
+            <figure>
+              <div className={styles.dots} aria-hidden="true">
+                {Array.from({length: 83}, (_, i) => i === 18 || i === 64 ? <b key={i}>!</b> : <i key={i}/>)}
+              </div>
+              <figcaption>83 conversation items · 2 unanswered findings</figcaption>
+            </figure>
           </div>
         </section>
 
-        <section className={clsx(styles.section, styles.alt)} id="start">
-          <div className="container">
-            <h2>Try Shaka on a small task</h2>
-            <p className={styles.sectionLead}>
-              You need Ruby 3.4 or later, Git, an authenticated GitHub CLI, and a coding agent that
-              can load skills and run commands.
-            </p>
-            <div className={styles.heroActions}>
-              <Link className="button button--primary button--lg" to="/docs/getting-started">
-                Get started
-              </Link>
-              <Link className="button button--secondary button--lg" href="https://github.com/shakacode/shaka">
-                View on GitHub
-              </Link>
+        <section className={clsx(styles.section, styles.alt)} aria-labelledby="start">
+          <div className={clsx('container', styles.split)}>
+            <div>
+              <Heading as="h2" id="start">Try Shaka on a small task</Heading>
+              <p className={styles.sectionLead}>
+                You need Ruby 3.4 or later, Git, an authenticated GitHub CLI, and a coding agent that
+                can load skills and run commands.
+              </p>
+              <div className={styles.heroActions}>
+                <Link className="button button--primary button--lg" to="/docs/getting-started">
+                  Get started
+                </Link>
+                <Link className="button button--secondary button--lg" href="https://github.com/shakacode/shaka">
+                  View on GitHub
+                </Link>
+              </div>
+              <p className={styles.sectionNote}>
+                Rolling this out to a team?{' '}
+                <Link href="https://www.shakacode.com/contact/">Talk with ShakaCode →</Link>
+              </p>
             </div>
-            <p className={styles.sectionNote}>
-              Rolling this out to a team?{' '}
-              <Link href="https://www.shakacode.com/contact/">Talk with ShakaCode →</Link>
-            </p>
+            <Install />
           </div>
+        </section>
+
+        <section className={clsx('container', styles.section)}>
+          <p className={styles.eyebrow}>Live on GitHub</p>
+          <h2>Watch Shaka build Shaka.</h2>
+          <LiveShakaActivity compact />
+          <div className={styles.evidenceLinks}>
+            <Link to="/examples#live">Browse live Shaka PRs →</Link>
+            <Link to="/docs/pr-verification#improve-the-process-over-time">Use PRs to improve future work →</Link>
+          </div>
+          <p className={styles.sectionNote}>
+            In regular retrospectives, review completed PRs, token use, and timing to improve future work.
+          </p>
         </section>
       </main>
     </Layout>

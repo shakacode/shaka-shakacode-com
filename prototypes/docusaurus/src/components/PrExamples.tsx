@@ -1,61 +1,69 @@
-import type {ReactNode} from 'react';
+import {useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import styles from './PrExamples.module.css';
 
-export const SAMPLE_PR_URL = 'https://github.com/shakacode/shaka/pull/1149#issue-6336962841';
+const number = 1788;
+const url = `https://github.com/shakacode/shaka/pull/${number}`;
+export const samplePR = {
+  number,
+  revision: '3009c31',
+  description: `${url}#issue-7371066494`,
+  review: `${url}#issuecomment-8202019769`,
+  checkpoint: `${url}#issuecomment-8202280349`,
+};
 
 const examples = [
   {
-    id: 'verification',
-    number: 1149,
-    title: 'Start with the recommendation.',
-    source: SAMPLE_PR_URL,
-    height: 894,
-    alt: 'Shaka PR #1149 updates the guide for annotated before-and-after images. Its description shows a merge recommendation, medium risk, intent, scope, verification at 480bc69, and what was not verified.',
+    id: 'description',
+    label: 'Description',
+    title: 'What could a reviewer miss?',
+    source: samplePR.description,
+    height: 1238,
+    alt: `Shaka PR #${number} explains why a rebase hid earlier findings, recommends merging at medium risk and names the gap in verification at ${samplePR.revision}.`,
     annotations: [
-      {top: '7%', title: 'Start with the recommendation and risk', text: 'See the suggested next step, how closely to review, and links to the review, checkpoint, and any walkthrough you asked for.'},
-      {top: '31%', title: 'Know why the change exists', text: 'Intent explains the problem, what the change covers, and why it is safe.'},
-      {top: '95%', title: 'See what was not proved', text: 'Verification links the evidence for revision 480bc69. Not verified names the claim still untested.'},
+      {top: '5%', title: 'Start with the decision', text: 'Shaka suggests merging at medium risk. The links beside it take you straight to the review and checkpoint.'},
+      {top: '22%', title: 'Find out who’s affected', text: 'Maintainers could see a clean review after a rebase and miss an open finding. The PR now flags earlier findings and missing Council reports.'},
+      {top: '96%', title: 'Check the limits of the tests', text: 'Local validation passed. The tests used simulated Council reports, so the live workflow still needs a check.'},
     ],
   },
   {
-    id: 'review-rounds',
-    number: 1149,
-    title: 'Check what the review covered.',
-    source: 'https://github.com/shakacode/shaka/pull/1149#issuecomment-6819508032',
-    height: 649,
-    alt: 'Shaka PR #1149 local adversarial review with reviewed revision 480bc69, coverage limits for two reviewers, three reviewed commits with fixed and documented findings, and expandable reports.',
+    id: 'review',
+    label: 'Code review',
+    title: 'What did the reviewers find?',
+    source: samplePR.review,
+    height: 979,
+    alt: `Claude and Codex reviewed seven commits through ${samplePR.revision}. The review lists coverage limits, findings by commit and no open findings.`,
     annotations: [
-      {top: '27%', title: 'Read the coverage limits', text: 'The review names revision 480bc69 and what each reviewer could inspect. Neither reviewer could run the tests.'},
-      {top: '57%', title: 'Track findings across commits', text: 'The table records fixed and documented findings for three commits. No open findings remain.'},
-      {top: '82%', title: 'Keep the full reports available', text: 'Expand the findings, execution metadata, or the reports for each reviewed commit.'},
+      {top: '13%', title: 'Match the commit', text: `No findings remain open at ${samplePR.revision}. Compare that revision with the one you’re about to merge.`},
+      {top: '26%', title: 'Check reviewer access', text: 'Both reviewers could read source files. Neither could run tests. The report doesn’t establish which files they inspected.'},
+      {top: '55%', title: 'Trace the fixes', text: 'Across seven rounds, the team fixed 13 defects or risks and dismissed three. Open the reports on GitHub to see why.'},
     ],
   },
   {
-    id: 'walkthrough',
-    number: 1149,
-    title: 'Understand the change and its limits.',
-    source: 'https://github.com/shakacode/shaka/pull/1149#pullrequestreview-5871856234',
-    height: 528,
-    alt: 'Shaka PR #1149 code walkthrough with links to the changed guides, the size change in agent instructions, what Ruby does not enforce, validation, and what reverting does.',
+    id: 'checkpoint',
+    label: 'Checkpoint',
+    title: 'Why recommend merging?',
+    source: samplePR.checkpoint,
+    height: 668,
+    alt: `Checkpoint for ${samplePR.revision} recommends merging, identifies a live Council check still to run and explains the medium risk.`,
     annotations: [
-      {top: '48%', title: 'An explanation linked to the guides', text: 'Ask the agent for a walkthrough like this one. Each link opens the guide lines that set the default, publish the comparison, or show readers what to expect.'},
-      {top: '70%', title: 'See what the code does not do', text: 'The agent applies the guidance. Ruby does not compose the images or enforce the layout.'},
-      {top: '87%', title: 'Validation and rollback are stated', text: 'Local validation passed after a rebase. Reverting the guide edit restores the previous default.'},
+      {top: '22%', title: 'Look for proof of the fix', text: 'Replaying archived comments recovered both review rounds. Even when the report hit its size limit, open findings stayed visible.'},
+      {top: '53%', title: 'Know what to check next', text: 'On the next live Council PR, refresh the description. Does it still show the Council type, reviewed commit and missing reports?'},
+      {top: '70%', title: 'Understand the risk', text: 'A misleading summary could sway a maintainer’s decision. The rules for merging stay the same.'},
     ],
   },
 ];
 
 function PrExample({example}: {example: (typeof examples)[number]}): ReactNode {
-  const imageUrl = useBaseUrl(`/img/pr-examples/${example.id}.jpg`);
+  const imageUrl = useBaseUrl(`/img/pr-examples/${samplePR.number}-${example.id}.webp`);
 
   return (
     <figure className={styles.example}>
       <div className={styles.capture}>
         <a href={imageUrl}>
-          <img src={imageUrl} alt={example.alt} width={799} height={example.height}
+          <img src={imageUrl} alt={example.alt} width={814} height={example.height}
             loading="lazy" decoding="async" />
         </a>
         {example.annotations.map((annotation, index) => (
@@ -64,7 +72,7 @@ function PrExample({example}: {example: (typeof examples)[number]}): ReactNode {
         ))}
       </div>
       <figcaption className={styles.notes}>
-        <p className={styles.source}>shakacode/shaka · PR #{example.number}</p>
+        <p className={styles.source}>shakacode/shaka · PR #{samplePR.number}</p>
         <h3>{example.title}</h3>
         <ol className={styles.annotations}>
           {example.annotations.map((annotation, index) => (
@@ -75,7 +83,7 @@ function PrExample({example}: {example: (typeof examples)[number]}): ReactNode {
           ))}
         </ol>
         <div className={styles.links}>
-          <Link href={example.source}>Read this section in PR #{example.number} →</Link>
+          <Link href={example.source}>Read this section in PR #{samplePR.number} →</Link>
         </div>
       </figcaption>
     </figure>
@@ -83,13 +91,19 @@ function PrExample({example}: {example: (typeof examples)[number]}): ReactNode {
 }
 
 export default function PrExamples(): ReactNode {
+  const [selected, setSelected] = useState(0);
   return (
     <div className={styles.examples}>
-      {examples.map((example) => <PrExample key={example.id} example={example} />)}
+      <div className={styles.views} role="group" aria-label="Choose an annotated example">
+        {examples.map(({label}, index) => (
+          <button key={label} type="button" aria-pressed={selected === index}
+            onClick={() => setSelected(index)}>{label}</button>
+        ))}
+      </div>
+      <PrExample example={examples[selected]} />
       <p className={styles.archiveNote}>
-        All three samples come from PR #1149 at 480bc69. The description was captured
-        November 13, 2026, and the review and walkthrough November 20, 2026 (Hawaii time).
-        The recommendations shown apply to that historical revision.
+        Captured from PR #{samplePR.number} at {samplePR.revision} on December 29, 2026 (Hawaii time).
+        The recommendation applies only to that revision.
       </p>
     </div>
   );
