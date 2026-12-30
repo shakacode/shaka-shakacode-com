@@ -63,11 +63,11 @@ const panels = {
     ['Who’s affected', 'Three guides now tell agents to pair screenshots so reviewers can compare them.'],
   ],
   Verification: [
-    ['Validation passed', 'Local checks passed and review finished at 480bc69.'],
-    ['What limits the risk', 'Both originals stay available, and manual checks are still required.'],
+    ['Validation passed', 'The package test passed with 406 assertions. Docs navigation also passed.'],
+    ['Why medium risk?', 'Agent instructions changed. Original images and manual checks are still required.'],
   ],
   Review: [
-    ['Three commits reviewed', 'No open findings remained at 480bc69.'],
+    ['Claude and Codex reviewed three commits', 'No open findings remained at 480bc69.'],
     ['Coverage limit', 'Neither reviewer could run the tests.'],
   ],
 };
@@ -100,7 +100,7 @@ export function ReviewDesk(): ReactNode {
         <strong>Not verified</strong> The revised guide hadn’t been tried on a new UI change.
       </div>
       <div className={styles.risk}><span>◉ Medium risk</span><span>Merge suggested</span></div>
-      <Link className={styles.details} to="#pr-examples">See real PR examples ↓</Link>
+      <Link className={styles.details} to="#pr-examples">See annotated PR #1149 ↓</Link>
     </article>
   );
 }

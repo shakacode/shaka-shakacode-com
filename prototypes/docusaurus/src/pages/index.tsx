@@ -10,23 +10,7 @@ import PrExamples from '../components/PrExamples';
 
 import styles from './index.module.css';
 
-const impactExamples = [
-  {
-    audience: 'Customers',
-    problem: 'Checkout charges tax twice when a customer uses a coupon.',
-    check: 'Does the test check the amount charged or just the total on screen?',
-  },
-  {
-    audience: 'Admin staff',
-    problem: 'The sales report subtracts refunds twice. Customer charges are correct.',
-    check: 'Does the corrected report match the payment records?',
-  },
-  {
-    audience: 'Tests only',
-    problem: 'A test still expects the old tax rate. The calculation in production is correct.',
-    check: 'Does the diff change only the test, and is the new expected total right?',
-  },
-];
+const navigationPR = 'https://github.com/shakacode/react-on-rails-starter-tanstack/pull/235';
 
 export default function Home(): ReactNode {
   // The site can build against an older Shaka checkout while the guide ships.
@@ -35,8 +19,8 @@ export default function Home(): ReactNode {
 
   return (
     <Layout
-      title="Give your coding agent a task. Get a PR that makes the intent and evidence easy to review."
-      description="Shaka guides coding agents through your repository’s checks, independent review, and a clear GitHub handoff. Open source, for developers and growing projects.">
+      title="An evidence packet for your pull request"
+      description="See why a change was needed, who it affects, which tests ran and what remains unverified. Explore real Shaka pull requests, screenshots and code reviews.">
       <header className={styles.hero}>
         <div className={clsx('container', styles.heroGrid)}>
           <div>
@@ -44,8 +28,8 @@ export default function Home(): ReactNode {
             <p className={styles.eyebrow}>Open source coding agent skill</p>
             <h1 className={styles.heroTitle}>Your agent’s PR.<br /><span>Your call.</span></h1>
             <p className={styles.heroLead}>
-              Shaka shows why a change was needed, who it affects, and what’s still
-              unverified. Decide whether to merge or dig deeper.
+              Shaka turns your PR into an <strong>evidence packet</strong>. See why the change matters,
+              who it affects, and what’s still unverified.
             </p>
             <div className={styles.heroActions}>
               <Link className={styles.primary} to="#start">Get started →</Link>
@@ -58,27 +42,25 @@ export default function Home(): ReactNode {
 
       <main>
         <AgentStrip />
-        <section className={clsx('container', styles.section)} id="pr-answers">
-          <span id="verification" className={styles.verificationAnchor} />
-          <p className={styles.eyebrow}>How to read a Shaka PR</p>
-          <h2>“Fix order totals” could mean three different things.</h2>
-          <p className={styles.sectionLead}>
-            Start with <strong>Intent</strong>. Find out who’s affected and why the change is needed.
-            Then check <strong>Verification</strong> for the evidence that matters.
-          </p>
-          <div className={styles.grid}>
-            {impactExamples.map(({audience, problem, check}) => (
-              <div key={audience} className={styles.card}>
-                <h3>{audience}</h3>
-                <p>{problem}</p>
-                <strong>{check}</strong>
-              </div>
-            ))}
+        <section className={clsx('container', styles.section, styles.packet)} id="pr-answers">
+          <div>
+            <p className={styles.eyebrow} id="verification">Inside an evidence packet</p>
+            <h2>27 Playwright tests passed.<br />Would you merge?</h2>
+            <p>Users saw stale project details after saving an edit. The fix worked on desktop and mobile.</p>
+            <p><strong>Why wait?</strong> A dependency audit failed on both the PR and main. The author asked to merge the dependency fix first.</p>
           </div>
-          <p className={styles.sectionNote}>
-            Check the risk level and open findings. If the evidence falls short, ask for another
-            test or a <Link to="/docs/pr-verification#walk-through-the-code-together">code walkthrough</Link>.
-          </p>
+          <div>
+            <div className={styles.packetSource}>
+              <Link href={navigationPR}>Navigation Lab · PR #235 ↗</Link>
+              <code>c1a8b75</code>
+            </div>
+            <ul>
+              <li><Link href={navigationPR}>Tests</Link> The regression test failed before the fix and passed after.</li>
+              <li><Link href={`${navigationPR}#issuecomment-5904788065`}>Screenshots</Link> Compare the same edit before and after.</li>
+              <li><Link href={`${navigationPR}#issuecomment-5904849250`}>Manual checks</Link> 11 of 11 passed on the deployed preview.</li>
+              <li><Link href={`${navigationPR}#issuecomment-5904787001`}>Code review</Link> See what reviewers flagged, what changed and why.</li>
+            </ul>
+          </div>
         </section>
         <section className={clsx(styles.section, styles.alt)}>
           <div className="container"><Workflow /></div>
@@ -112,10 +94,12 @@ export default function Home(): ReactNode {
 
         <section className={clsx(styles.section, styles.alt)} aria-labelledby="pr-examples">
           <div className="container">
-            <Heading as="h2" id="pr-examples">Real pull requests</Heading>
+            <Heading as="h2" id="pr-examples">Read a Shaka pull request</Heading>
             <p className={styles.sectionLead}>
-              Verification names the checks that ran and links to evidence such as annotated
-              screenshots. By default, you decide when to merge. You can also{' '}
+              Start with Intent. Does the change affect customers, admin staff, or only tests?
+            Check the risk, open findings, and what the tests actually covered. Ask for a{' '}
+            <Link to="/docs/pr-verification#walk-through-the-code-together">code walkthrough</Link> if you need more context.
+            By default, you decide when to merge. You can also{' '}
               <Link to="/docs/working-with-shaka#choose-a-merge-policy">allow automatic merges</Link>{' '}
               for low-risk PRs within limits you set.
             </p>
