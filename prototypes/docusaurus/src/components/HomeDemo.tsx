@@ -60,7 +60,7 @@ Use the latest stable release (1.0.0 or later). If none is published, install fr
 const panels = {
   Intent: [
     ['Why', 'Reviewers had to scroll between screenshots to see what moved.'],
-    ['Who’s affected', 'Reviewers see both images together. Only three guides changed.'],
+    ['Who’s affected', 'Three guides now tell agents to pair screenshots so reviewers can compare them.'],
   ],
   Verification: [
     ['Validation passed', 'Local checks passed and review finished at 480bc69.'],
