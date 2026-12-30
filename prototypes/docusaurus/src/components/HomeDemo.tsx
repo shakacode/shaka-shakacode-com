@@ -18,22 +18,29 @@ export function AgentStrip(): ReactNode {
   return (
     <div className={styles.agents}>
       <span className={styles.eyebrow}>Works with</span>
+      <Link className={styles.t3} to="#t3-code">T3 Code</Link>
       {agents.map(({name, Icon}) => <span key={name}><Icon aria-hidden="true" />{name}</span>)}
       <Link to="/docs/coding-agents">All agents →</Link>
     </div>
   );
 }
 
+const destinations = [
+  ...['Codex', 'Claude Code'].map(agent => ({label: `T3 Code · ${agent}`, agent, inT3: true})),
+  ...agents.map(({name}) => ({label: name, agent: name, inT3: false})),
+];
+
 export function Install(): ReactNode {
-  const [agent, setAgent] = useState('Codex');
+  const [destination, setDestination] = useState(destinations[0]);
+  const {agent, label, inT3} = destination;
   const [status, setStatus] = useState('');
-  const prompt = `Install Shaka from https://github.com/shakacode/shaka for ${agent}.
+  const prompt = `Install Shaka from https://github.com/shakacode/shaka for ${agent}${inT3 ? ' in T3 Code' : ''}.
 Use the latest stable release (1.0.0 or later). If none is published, install from source.`;
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(prompt);
-      setStatus(`Copied for ${agent}`);
+      setStatus(`Copied for ${label}`);
     } catch {
       setStatus('Select the prompt above and copy it manually.');
     }
@@ -42,8 +49,11 @@ Use the latest stable release (1.0.0 or later). If none is published, install fr
   return (
     <div className={styles.install}>
       <label>Paste into{' '}
-        <select value={agent} onChange={event => {setAgent(event.target.value); setStatus('');}}>
-          {agents.map(({name}) => <option key={name}>{name}</option>)}
+        <select value={label} onChange={event => {
+          setDestination(destinations[event.target.selectedIndex]);
+          setStatus('');
+        }}>
+          {destinations.map(({label}) => <option key={label}>{label}</option>)}
         </select>
       </label>
       <code>{prompt}</code>
@@ -51,7 +61,11 @@ Use the latest stable release (1.0.0 or later). If none is published, install fr
         <button type="button" className="button button--primary" onClick={copy}>Copy prompt</button>
         <span role="status">{status}</span>
       </div>
-      After installation, start a new chat and run <strong>{agent === 'Codex' ? '$shaka' : '/shaka'} doctor</strong>.
+      After installation, open a new {inT3 ? `T3 Code thread with ${agent}` : 'chat'} and run{' '}
+      <strong>{agent === 'Codex' ? '$shaka' : '/shaka'} doctor</strong>.
+      {inT3 && <p className={styles.sectionNote}>
+        <Link to="/docs/coding-agents#t3-code">Other T3 Code providers →</Link>
+      </p>}
     </div>
   );
 }
@@ -105,24 +119,26 @@ export function Workflow(): ReactNode {
   const [run, setRun] = useState(0);
   return (
     <div className={styles.workflow}>
-      <div className={styles.eyebrow}>Example workflow</div>
+      <div className={styles.eyebrow}>Example workflow · T3 Code with Codex</div>
       <h2>From a task to a pull request</h2>
       <ol key={run} className={run ? styles.playing : undefined}>
         <li>
-          <strong>Give a task</strong>
-          <code>/shaka 482</code>
-          Use an issue number, URL, or a sentence like
-          <code>/shaka Add CSV export to the orders page.</code>
+          <strong>Start on desktop</strong>
+          Use an issue number, URL, or a sentence in a T3 Code thread.
+          <code>$shaka Fix search for O’Brien</code>
+          In Claude Code, use <kbd>/shaka</kbd> instead.
         </li>
         <li>
-          <strong>Build, verify, review</strong>
-          The agent keeps going through checks and independent review of substantial changes without repeated reminders.
-          <code>✓ Tests passed · ✓ Review complete</code>
+          <strong>Review on your phone</strong>
+          Shaka guides the agent through checks and independent review of substantial changes.
+          Open the linked PR to see why the change matters, what passed, and what’s missing.
+          <code>Tests passed · Only checked for a crash</code>
         </li>
         <li>
-          <strong>Review one clear PR</strong>
-          Check the evidence and any open questions. Merge, or send it back.
-          <code>Pull request opened</code>
+          <strong>Ask for a better test</strong>
+          Reply in the same thread.
+          <code>Show me a test that finds O’Brien and excludes other customers.</code>
+          Check the updated PR. By default, you decide when to merge.
         </li>
       </ol>
       <button type="button" className="button button--secondary" onClick={() => setRun(run + 1)}>
