@@ -39,16 +39,16 @@ export default function Home(): ReactNode {
           <div className={styles.pitch}>
             <Swell />
             <p className={styles.eyebrow}>Open source coding agent skill</p>
-            <h1 className={styles.heroTitle}>Start in T3 Code.<br /><span>Review anywhere.</span></h1>
+            <h1 className={styles.heroTitle}>Your agent’s PR.<br /><span>Your call.</span></h1>
             <p className={styles.heroLead}>
-              Give your agent a task in T3 Code. Open the same thread on your connected phone to
-              review the pull request, ask for another test, or approve a merge.
+              Give your coding agent a task. In one pull request, Shaka shows you why the change matters, which checks ran,
+              and what still needs your attention.
             </p>
             <div className={styles.heroActions}>
-              <Link className={styles.primary} to="#t3-code">Use Shaka in T3 Code ↓</Link>
+              <Link className={styles.primary} to="#start">Get started →</Link>
               <Link href="https://www.youtube.com/watch?v=T6Fstx2fGJI">▷ Watch the 52-second demo</Link>
             </div>
-            <Link className={styles.setupLink} to="#start">Set up Shaka for your agent →</Link>
+            <Link className={styles.t3} to="#t3-code">Use Shaka in T3 Code ↓</Link>
           </div>
           <ReviewDesk />
         </div>
@@ -56,20 +56,27 @@ export default function Home(): ReactNode {
 
       <main>
         <AgentStrip />
+        <section className={clsx('container', styles.section)}>
+          <Workflow />
+        </section>
         <section className={clsx(styles.section, styles.alt)} aria-labelledby="t3-code">
           <div className={clsx('container', styles.split)}>
             <div>
               <p className={styles.eyebrow}>Shaka in T3 Code</p>
-              <Heading as="h2" id="t3-code">One thread, from task to merge</Heading>
+              <Heading as="h2" id="t3-code">Merge or dig deeper?</Heading>
               <p className={styles.sectionLead}>
-                Start with Codex or Claude Code on your computer. Connect your phone to T3 Code
-                and keep the computer awake with T3 Code running. You can pick up the thread
-                on either device.
+                With a dozen chats running across several machines in T3 Code, which PRs need a
+                closer look? Shaka shows you the recommendation, the risk, and what went
+                untested in each PR.
+              </p>
+              <p>
+                If all checks passed but nobody tested checkout on mobile, ask for that test
+                in the original chat before you merge.
               </p>
               <Link className="button button--primary" to={t3Guide}>Try Shaka in T3 Code →</Link>
             </div>
             <div className={styles.card}>
-              <h3>Want more than one reviewer?</h3>
+              <h3>Get a second opinion with Review Council</h3>
               <p>
                 Add <code>with council</code> when you start a task. On eligible projects,
                 reviewers from different AI providers check the same commit with your consent.
@@ -77,10 +84,6 @@ export default function Home(): ReactNode {
               <Link to="/docs/t3-review-council#what-you-give-up">Check eligibility and reviewer access →</Link>
             </div>
           </div>
-        </section>
-
-        <section className={clsx('container', styles.section)}>
-          <Workflow />
         </section>
 
         <section className={styles.section} id="pr-answers">
