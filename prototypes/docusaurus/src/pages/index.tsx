@@ -46,7 +46,7 @@ export default function Home(): ReactNode {
           <div>
             <p className={styles.eyebrow} id="verification">Inside an evidence packet</p>
             <h2>27 Playwright tests passed.<br />Would you merge?</h2>
-            <p>Users saw stale project details after saving an edit. The fix worked on desktop and mobile.</p>
+            <p>The new Navigation Lab could show stale project details after an edit. The fix worked on desktop and mobile.</p>
             <p><strong>Why wait?</strong> A dependency audit failed on both the PR and main. The author asked to merge the dependency fix first.</p>
           </div>
           <div>
