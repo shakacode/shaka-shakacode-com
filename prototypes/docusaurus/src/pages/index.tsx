@@ -41,7 +41,7 @@ export default function Home(): ReactNode {
             <p className={styles.eyebrow}>Open source coding agent skill</p>
             <h1 className={styles.heroTitle}>Your agent’s PR.<br /><span>Your call.</span></h1>
             <p className={styles.heroLead}>
-              Give your coding agent a task. In one pull request, Shaka shows you why the change matters, which checks ran,
+              Give your coding agent a task. Shaka shows you why the change matters, which checks ran,
               and what still needs your attention.
             </p>
             <div className={styles.heroActions}>
