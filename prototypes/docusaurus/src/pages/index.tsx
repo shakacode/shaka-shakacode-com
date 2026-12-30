@@ -10,18 +10,21 @@ import PrExamples from '../components/PrExamples';
 
 import styles from './index.module.css';
 
-const prAnswers = [
+const impactExamples = [
   {
-    question: 'Is this the right change?',
-    answer: 'Intent explains why the change is needed, what it covers, and why it is safe. A risk level says how carefully to review and which code to read first. Ask the agent for a code walkthrough when you want the explanation linked to the code.',
+    audience: 'Customers',
+    problem: 'Checkout charges tax twice when a customer uses a coupon.',
+    check: 'Does the test check the amount charged or just the total on screen?',
   },
   {
-    question: 'What was proved, and what wasn’t?',
-    answer: 'Verification links to check results or names the commands that ran. It shows what remains unverified. UI changes include annotated screenshots and video when timing matters.',
+    audience: 'Admin staff',
+    problem: 'The sales report subtracts refunds twice. Customer charges are correct.',
+    check: 'Does the corrected report match the payment records?',
   },
   {
-    question: 'What needs my decision?',
-    answer: 'Open review findings and decisions are visible in the PR. By default, you merge. You can also let the agent merge low-risk PRs within limits you set.',
+    audience: 'Tests only',
+    problem: 'A test still expects the old tax rate. The calculation in production is correct.',
+    check: 'Does the diff change only the test, and is the new expected total right?',
   },
 ];
 
@@ -36,19 +39,18 @@ export default function Home(): ReactNode {
       description="Shaka guides coding agents through your repository’s checks, independent review, and a clear GitHub handoff. Open source, for developers and growing projects.">
       <header className={styles.hero}>
         <div className={clsx('container', styles.heroGrid)}>
-          <div className={styles.pitch}>
+          <div>
             <Swell />
             <p className={styles.eyebrow}>Open source coding agent skill</p>
             <h1 className={styles.heroTitle}>Your agent’s PR.<br /><span>Your call.</span></h1>
             <p className={styles.heroLead}>
-              Give your coding agent a task. Shaka shows you why the change matters, which checks ran,
-              and what still needs your attention.
+              Shaka shows why a change was needed, who it affects, and what’s still
+              unverified. Decide whether to merge or dig deeper.
             </p>
             <div className={styles.heroActions}>
               <Link className={styles.primary} to="#start">Get started →</Link>
               <Link href="https://www.youtube.com/watch?v=T6Fstx2fGJI">▷ Watch the 52-second demo</Link>
             </div>
-            <Link className={styles.t3} to="#t3-code">Use Shaka in T3 Code ↓</Link>
           </div>
           <ReviewDesk />
         </div>
@@ -56,18 +58,40 @@ export default function Home(): ReactNode {
 
       <main>
         <AgentStrip />
-        <section className={clsx('container', styles.section)}>
-          <Workflow />
+        <section className={clsx('container', styles.section)} id="pr-answers">
+          <span id="verification" className={styles.verificationAnchor} />
+          <p className={styles.eyebrow}>How to read a Shaka PR</p>
+          <h2>“Fix order totals” could mean three different things.</h2>
+          <p className={styles.sectionLead}>
+            Start with <strong>Intent</strong>. Find out who’s affected and why the change is needed. Then check
+            <strong>Verification</strong> for the evidence that matters.
+          </p>
+          <div className={styles.grid}>
+            {impactExamples.map(({audience, problem, check}) => (
+              <div key={audience} className={styles.card}>
+                <h3>{audience}</h3>
+                <p>{problem}</p>
+                <strong>{check}</strong>
+              </div>
+            ))}
+          </div>
+          <p className={styles.sectionNote}>
+            Check the risk level and open findings. If the evidence falls short, ask for another
+            test or a <Link to="/docs/pr-verification#walk-through-the-code-together">code walkthrough</Link>.
+          </p>
         </section>
-        <section className={clsx(styles.section, styles.alt)} aria-labelledby="t3-code">
+        <section className={clsx(styles.section, styles.alt)}>
+          <div className="container"><Workflow /></div>
+        </section>
+        <section className={styles.section} aria-labelledby="t3-code">
           <div className={clsx('container', styles.split)}>
             <div>
               <p className={styles.eyebrow}>Shaka in T3 Code</p>
-              <Heading as="h2" id="t3-code">Merge or dig deeper?</Heading>
+              <Heading as="h2" id="t3-code">Which PR needs you next?</Heading>
               <p className={styles.sectionLead}>
-                With a dozen chats running across several machines in T3 Code, which PRs need a
-                closer look? Shaka shows you the recommendation, the risk, and what went
-                untested in each PR.
+                When you have a dozen chats running across several machines in T3 Code,
+                scan each PR for Shaka’s recommendation, the risk, and what went
+                untested.
               </p>
               <p>
                 If all checks passed but nobody tested checkout on mobile, ask for that test
@@ -86,28 +110,15 @@ export default function Home(): ReactNode {
           </div>
         </section>
 
-        <section className={styles.section} id="pr-answers">
-          <div className="container">
-            {/* Keep legacy Agent Workflows verification links useful after the domain redirect. */}
-            <span id="verification" className={styles.verificationAnchor} />
-            <h2>What’s in a Shaka PR?</h2>
-            <p className={styles.sectionLead}>
-              Assess the work without reconstructing an agent’s conversation.
-            </p>
-            <div className={styles.grid}>
-              {prAnswers.map((item) => (
-                <div key={item.question} className={styles.card}>
-                  <h3>{item.question}</h3>
-                  <p>{item.answer}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className={clsx(styles.section, styles.alt)} aria-labelledby="pr-examples">
           <div className="container">
             <Heading as="h2" id="pr-examples">Real pull requests</Heading>
+            <p className={styles.sectionLead}>
+              Verification names the checks that ran and links to evidence such as annotated
+              screenshots. By default, you decide when to merge. You can also{' '}
+              <Link to="/docs/working-with-shaka#choose-a-merge-policy">allow automatic merges</Link>{' '}
+              for low-risk PRs within limits you set.
+            </p>
             <PrExamples />
             <p>
               <Link to="/examples#navigation-lab">See a before-and-after UI change →</Link>

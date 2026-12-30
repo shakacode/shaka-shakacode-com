@@ -18,7 +18,7 @@ export function AgentStrip(): ReactNode {
   return (
     <div className={styles.agents}>
       <span className={styles.eyebrow}>Works with</span>
-      <span>T3 Code</span>
+      <span><Link to="#t3-code">T3 Code ↓</Link></span>
       {agents.map(({name, Icon}) => <span key={name}><Icon aria-hidden="true" />{name}</span>)}
       <Link to="/docs/coding-agents">All agents →</Link>
     </div>
@@ -59,12 +59,12 @@ Use the latest stable release (1.0.0 or later). If none is published, install fr
 
 const panels = {
   Intent: [
-    ['Problem', 'Reviewers had to scroll between screenshots to see what moved.'],
-    ['Change', 'Pair the images and keep both originals in the PR.'],
+    ['Why', 'Reviewers had to scroll between screenshots to see what moved.'],
+    ['Who’s affected', 'Reviewers see both images together. Only three guides changed.'],
   ],
   Verification: [
-    ['Validation passed', 'Local review completed at 480bc69.'],
-    ['Not verified', 'The new guidance hadn’t been tried on a fresh UI change.'],
+    ['Validation passed', 'Local checks passed and review finished at 480bc69.'],
+    ['What limits the risk', 'Both originals stay available, and manual checks are still required.'],
   ],
   Review: [
     ['Three commits reviewed', 'No open findings remained at 480bc69.'],
@@ -73,7 +73,7 @@ const panels = {
 };
 
 export function ReviewDesk(): ReactNode {
-  const [panel, setPanel] = useState<keyof typeof panels>('Verification');
+  const [panel, setPanel] = useState<keyof typeof panels>('Intent');
   return (
     <article className={styles.desk} aria-label="Historical PR summary">
       <div className={styles.repo}>
@@ -84,8 +84,7 @@ export function ReviewDesk(): ReactNode {
         shakacode/shaka
         <Link href={SAMPLE_PR_URL}>PR #1149 ↗</Link>
       </div>
-      <h2>Show before and after in one annotated image</h2>
-      <div className={styles.risk}><span>✓ Merge suggested</span><span>◉ Medium risk</span></div>
+      <h2>Pair UI screenshots</h2>
       <div className={styles.switcher} role="group" aria-label="Explore the PR">
         {Object.keys(panels).map(name => (
           <button key={name} type="button" aria-pressed={panel === name}
@@ -97,6 +96,10 @@ export function ReviewDesk(): ReactNode {
           <div key={title}><strong>{title}</strong>{text}</div>
         ))}
       </div>
+      <div className={styles.gap}>
+        <strong>Not verified</strong> The revised guide hadn’t been tried on a new UI change.
+      </div>
+      <div className={styles.risk}><span>◉ Medium risk</span><span>Merge suggested</span></div>
       <Link className={styles.details} to="#pr-examples">See real PR examples ↓</Link>
     </article>
   );
@@ -121,7 +124,7 @@ export function Workflow(): ReactNode {
           <code>✓ Tests passed · ✓ Review complete</code>
         </li>
         <li>
-          <strong>Review one clear PR</strong>
+          <strong>Decide whether to merge</strong>
           Check the evidence and any open questions. Merge, or send it back.
           <code>Pull request opened</code>
         </li>

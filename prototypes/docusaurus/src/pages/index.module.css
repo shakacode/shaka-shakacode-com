@@ -71,7 +71,7 @@
   gap: 1rem;
 }
 
-.sectionNote a {
+.sectionNote a, .sectionLead a {
   text-decoration: underline;
 }
 
@@ -96,13 +96,7 @@
   text-decoration: none;
 }
 
-.hero .t3 {
-  display: inline-block;
-  margin-top: 1.25rem;
-  font-size: .92rem;
-}
-
-.heroTitle span, .hero .eyebrow, .hero .t3, .repo a, .risk, .answers strong, .desk .details {
+.heroTitle span, .hero .eyebrow, .repo a, .risk, .answers strong, .desk .details {
   color: var(--mint);
 }
 
@@ -134,19 +128,28 @@
 
 .desk h2 {
   font-size: clamp(1.35rem, 2vw, 1.65rem);
-  margin: 1.2rem 0 .65rem;
-  max-width: 26ch;
+  margin: 1.2rem 0 0;
   letter-spacing: -.025em;
 }
 
-.risk span:last-child, .answers div:nth-child(2) strong {
+.risk {
+  margin: 1rem 0;
+}
+
+.gap {
+  background: #ffca7710;
+  border-left: 3px solid #ffca77;
+  padding: .55rem .8rem;
+}
+
+.gap strong, .risk span:first-child {
   color: #ffca77;
 }
 
 .switcher {
   gap: 1.25rem;
   border-bottom: var(--rule);
-  margin-top: 1rem;
+  margin-top: .5rem;
 }
 
 .switcher button {
@@ -175,7 +178,7 @@
   margin-top: .85rem;
 }
 
-.answers strong, .workflow strong {
+.answers strong, .gap strong, .workflow strong {
   display: block;
 }
 
@@ -235,6 +238,14 @@
   border-top: 2px solid var(--site-border-color);
   padding-top: 1.25rem;
   margin: 0;
+}
+
+.grid .card {
+  border-color: var(--ifm-color-primary);
+}
+
+.grid .card strong {
+  color: var(--ifm-color-primary);
 }
 
 .workflow strong {
@@ -392,16 +403,13 @@
     font-size: .87rem;
   }
 
-  .pitch { position: relative; }
+  .wave { display: none; }
 
-  .wave {
-    inset: auto -1rem -11rem auto;
-    height: 16rem;
-    width: 38rem;
-    mask-image: linear-gradient(90deg, transparent 72%, #000);
-  }
-
-  .heroGrid { gap: 3rem; }
+  .heroGrid { gap: 1.5rem; padding-block: 2rem; }
+  .heroTitle { margin-bottom: 1rem; }
+  .desk { font-size: .875rem; }
+  .desk h2 { margin-top: .8rem; }
+  .answers { min-height: 0; padding-block: .75rem; }
   .hero .primary { padding: .75rem .95rem; }
   .repo, .risk { font-size: .75rem; }
   .agents { font-size: .9rem; }
