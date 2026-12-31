@@ -39,6 +39,8 @@
 }
 
 .feed {
+  /* A typical entry, so the loading message reserves the height of the list. */
+  --row-height: 6.95rem;
   min-width: 0;
   padding: 1rem 1.25rem;
   border: 1px solid var(--ifm-color-emphasis-300);
@@ -118,40 +120,6 @@
   }
 }
 
-.results {
-  display: grid;
-}
-
-.results > * {
-  grid-area: 1 / 1;
-  min-width: 0;
-}
-
-/* Placeholder text takes the same lines as a real entry, drawn as a bar. */
-.placeholder {
-  border-radius: 0.3rem;
-  background: var(--ifm-color-emphasis-200);
-  color: transparent;
-  user-select: none;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-@media (forced-colors: active) {
-  .placeholder {
-    visibility: hidden; /* Forced colors would show the sample text. */
-  }
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .status {
   margin: 0.75rem 0;
   color: var(--ifm-color-emphasis-700);
@@ -169,5 +137,11 @@
 @media (max-width: 860px) {
   .activity {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .feed {
+    --row-height: 10.3rem;
   }
 }
