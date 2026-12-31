@@ -137,6 +137,12 @@
   box-decoration-break: clone;
 }
 
+@media (forced-colors: active) {
+  .placeholder {
+    visibility: hidden; /* Forced colors would show the sample text. */
+  }
+}
+
 .srOnly {
   position: absolute;
   width: 1px;
