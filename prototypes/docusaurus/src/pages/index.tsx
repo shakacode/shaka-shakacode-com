@@ -26,10 +26,10 @@ export default function Home(): ReactNode {
           <div>
             <Swell />
             <p className={styles.eyebrow}>Open source coding agent skill</p>
-            <h1 className={styles.heroTitle}>Your agent’s PR.<br /><span>Your call.</span></h1>
+            <h1 className={styles.heroTitle}>Ready to merge?<br /><span>Open the PR.</span></h1>
             <p className={styles.heroLead}>
-              Shaka turns your PR into an <strong>evidence packet</strong>. See why the change matters,
-              who it affects, and what’s still unverified.
+              Stop scrolling through AI chats. Shaka’s <strong>evidence packet</strong> shows
+              what changed, why, and what still needs your decision.
             </p>
             <div className={styles.heroActions}>
               <Link className={styles.primary} to="#start">Get started →</Link>
