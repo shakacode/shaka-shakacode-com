@@ -155,7 +155,7 @@
 
 .repos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
   gap: 1rem;
   margin: 1.5rem 0 0;
   padding: 0;
@@ -163,6 +163,8 @@
 }
 
 .repos li {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   padding: 1rem 1.25rem;
   border: 1px solid var(--ifm-color-emphasis-300);
@@ -171,6 +173,19 @@
 
 .repos p {
   margin: 0.25rem 0 0.75rem;
+}
+
+.repos .links {
+  column-gap: 1rem;
+  margin-top: auto;
+}
+
+/* Keep the short desktop capture in view beside the tall mobile one. */
+@media (min-width: 761px) {
+  .screens figure:not(.mobile) {
+    position: sticky;
+    top: calc(var(--ifm-navbar-height) + 1.5rem);
+  }
 }
 
 @media (max-width: 760px) {
