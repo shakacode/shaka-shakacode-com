@@ -87,7 +87,8 @@ function PullList({pulls}: {pulls: Pull[]}): ReactNode {
   );
 }
 
-// Stays behind the feed once GitHub answers, so the feed never gets shorter than its placeholder.
+// Stays behind the results, so a short list never shrinks the feed. A failure drops it to
+// keep the message beside the links it points to.
 function Placeholder({count, loading}: {count: number; loading: boolean}): ReactNode {
   return (
     <ol className={styles.list} style={{visibility: loading ? 'visible' : 'hidden'}} aria-hidden="true">
@@ -179,7 +180,7 @@ export default function LiveShakaActivity({compact = false}: {compact?: boolean}
         </div>
 
         <div className={styles.results} aria-live="polite">
-          <Placeholder count={compact ? 3 : 6} loading={!activity && !failed} />
+          {!failed && <Placeholder count={compact ? 3 : 6} loading={!activity} />}
           {activity && view === 'pulls' && <PullList pulls={compact ? activity.pulls.slice(0, 3) : activity.pulls} />}
           {activity && view === 'commits' && <CommitList commits={compact ? activity.commits.slice(0, 3) : activity.commits} />}
           {!activity && !failed && <p className={styles.srOnly}>Loading the latest activity from GitHub…</p>}
