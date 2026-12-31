@@ -158,7 +158,7 @@ export default function Home(): ReactNode {
               </div>
               <p className={styles.sectionNote}>
                 Rolling this out to a team?{' '}
-                <Link href="https://www.shakacode.com/contact/">Talk with ShakaCode →</Link>
+                <Link href="https://www.shakacode.com/contact/">Talk with ShakaCode →</Link>
               </p>
             </div>
             <Install />

@@ -72,6 +72,15 @@ const panels = {
   ],
 };
 
+// A sizer reserves the height of a panel that isn't showing.
+function Answers({rows, sizer}: {rows: string[][]; sizer?: boolean}): ReactNode {
+  return (
+    <div aria-hidden={sizer}>
+      {rows.map(([title, text]) => <div key={title}><strong>{title}</strong>{text}</div>)}
+    </div>
+  );
+}
+
 export function ReviewDesk(): ReactNode {
   const [panel, setPanel] = useState<keyof typeof panels>('Intent');
   return (
@@ -93,9 +102,8 @@ export function ReviewDesk(): ReactNode {
         ))}
       </div>
       <div className={styles.answers} aria-live="polite">
-        {panels[panel].map(([title, text]) => (
-          <div key={title}><strong>{title}</strong>{text}</div>
-        ))}
+        <Answers rows={panels[panel]} />
+        {Object.entries(panels).map(([name, rows]) => name !== panel && <Answers key={name} rows={rows} sizer />)}
       </div>
       <div className={styles.proof}>
         <span>50 assertions passed</span>
@@ -144,14 +152,16 @@ export function Workflow(): ReactNode {
 // Each line follows the same swell, spreading out near the crest like branches in a commit graph.
 export function Swell(): ReactNode {
   return (
-    <svg className={styles.wave} viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true">
-      <circle cx="1270" cy="221" r="124" fill="#f6b957"/>
-      {Array.from({length: 37}, (_, i) => (
-        <path key={i} fill="none" stroke={i % 6 ? '#42cfac' : '#91ffdc'} strokeWidth={i % 6 ? 1 : 2}
-          d={`M-10 ${540 + i * 5} C350 ${655 + i * 3} 570 ${470 + i * 5} 780 ${525 + i * 5}
-          S1080 ${555 + i * 4} 1200 ${365 + i * 6} Q1330 ${134 + i * 8} 1460 ${230 + i * 6}`}/>
-      ))}
-      {[0, 12, 24].map(i => <circle key={i} cx="1200" cy={365 + i * 6} r="6" stroke="#92ffdd" strokeWidth="2" fill="#07352f"/>)}
-    </svg>
+    <div className={styles.wave} aria-hidden="true">
+      <span className={styles.sun} />
+      <svg viewBox="0 0 1440 620" preserveAspectRatio="none">
+        {Array.from({length: 37}, (_, i) => (
+          <path key={i} fill="none" stroke={i % 6 ? '#42cfac' : '#91ffdc'} strokeWidth={i % 6 ? 1 : 2}
+            d={`M-10 ${540 + i * 5} C350 ${655 + i * 3} 570 ${470 + i * 5} 780 ${525 + i * 5}
+            S1080 ${555 + i * 4} 1200 ${365 + i * 6} Q1330 ${134 + i * 8} 1460 ${230 + i * 6}`}/>
+        ))}
+        {[0, 12, 24].map(i => <circle key={i} cx="1200" cy={365 + i * 6} r="6" stroke="#92ffdd" strokeWidth="2" fill="#07352f"/>)}
+      </svg>
+    </div>
   );
 }

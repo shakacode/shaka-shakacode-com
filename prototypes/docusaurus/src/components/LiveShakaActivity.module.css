@@ -39,6 +39,8 @@
 }
 
 .feed {
+  /* A typical entry, so the results reserve the height of a full list. */
+  --row-height: 6.95rem;
   min-width: 0;
   padding: 1rem 1.25rem;
   border: 1px solid var(--ifm-color-emphasis-300);
@@ -60,6 +62,14 @@
   color: inherit;
   font: inherit;
   cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tabs button[aria-pressed='false']:hover,
+  .chips a:hover {
+    border-color: var(--ifm-color-primary);
+  }
 }
 
 .tabs button[aria-pressed='true'] {
@@ -104,6 +114,16 @@
   font-size: 0.85rem;
 }
 
+@media (pointer: coarse) {
+  .chips a {
+    padding-block: 0.35rem;
+  }
+}
+
+.results {
+  display: flow-root;
+}
+
 .status {
   margin: 0.75rem 0;
   color: var(--ifm-color-emphasis-700);
@@ -121,5 +141,11 @@
 @media (max-width: 860px) {
   .activity {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .feed {
+    --row-height: 10.3rem;
   }
 }

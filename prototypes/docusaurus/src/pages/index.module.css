@@ -17,6 +17,24 @@
   mask-image: linear-gradient(90deg, #0004, #000);
 }
 
+.wave svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Outside the stretched SVG, so the sun stays round at every hero size. */
+.sun {
+  position: absolute;
+  top: 15.5%;
+  left: 79.5%;
+  width: 17.25%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f6b957;
+}
+
 .heroGrid, .split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -94,6 +112,11 @@
   color: #072c25;
   padding: .85rem 1.4rem;
   border-radius: .6rem;
+  transition: background-color .18s ease, transform .16s var(--site-ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .primary:active, .t3 .primary:active { transform: scale(.97); }
 }
 
 .hero .primary:hover, .t3 .primary:hover {
@@ -187,6 +210,7 @@
   border-bottom: 2px solid transparent;
   padding: .65rem 0;
   cursor: pointer;
+  transition: color .15s ease, border-color .15s ease;
 }
 
 .switcher button[aria-pressed=true], .switcher button:hover {
@@ -196,11 +220,20 @@
 
 .answers {
   color: #d7e6e3;
+  display: grid;
   padding-block: 1rem;
-  min-height: 10.2rem;
 }
 
-.answers div + div {
+/* Every panel shares one cell, so the card is always as tall as its longest answer. */
+.answers > div {
+  grid-area: 1 / 1;
+}
+
+.answers > [aria-hidden] {
+  visibility: hidden;
+}
+
+.answers div div + div {
   margin-top: .85rem;
 }
 
@@ -283,6 +316,10 @@
 .packetSource {
   grid-template-columns: 1fr auto;
   border-bottom: 2px solid var(--ifm-color-primary);
+}
+
+.packetSource code, .workflow code, .t3 code {
+  padding: .15em .5em;
 }
 
 .packet a {
@@ -452,6 +489,7 @@
 
 .install select {
   font: inherit;
+  font-size: max(1rem, 16px); /* iOS zooms the page into smaller controls. */
   color: inherit;
   padding: .4rem;
   background: var(--site-surface-1);
@@ -518,7 +556,7 @@
   .heroTitle { margin-bottom: 1rem; }
   .desk { font-size: .875rem; }
   .desk h2 { margin-top: .8rem; }
-  .answers { min-height: 0; padding-block: .75rem; }
+  .answers { padding-block: .75rem; }
   .hero .primary { padding: .75rem .95rem; }
   .repo, .risk, .proof, .scope { font-size: .75rem; }
   .repo { padding-block: .7rem; }

@@ -27,6 +27,7 @@
   height: auto;
   border: 1px solid var(--site-border-color);
   border-radius: 0.5rem;
+  background: #0d1117; /* The captures' own background, shown while one loads. */
 }
 
 .marker,
@@ -96,6 +97,13 @@
   margin: 0;
 }
 
+@media (min-width: 997px) {
+  .notes {
+    position: sticky;
+    top: calc(var(--ifm-navbar-height) + 1.5rem);
+  }
+}
+
 @media (max-width: 996px) {
   .example {
     grid-template-columns: 1fr;
@@ -123,6 +131,13 @@
   border: 0;
   padding: .55rem .9rem;
   border-radius: 2rem;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .views [aria-pressed='false']:hover {
+    background: color-mix(in srgb, var(--ifm-color-content) 9%, transparent);
+  }
 }
 
 .views [aria-pressed='true'] {

@@ -163,7 +163,8 @@ export default function LiveShakaActivity({compact = false}: {compact?: boolean}
           </button>
         </div>
 
-        <div aria-live="polite">
+        <div className={styles.results} aria-live="polite"
+          style={failed ? undefined : {minHeight: `calc(${compact ? 3 : 6} * var(--row-height))`}}>
           {activity && view === 'pulls' && <PullList pulls={compact ? activity.pulls.slice(0, 3) : activity.pulls} />}
           {activity && view === 'commits' && <CommitList commits={compact ? activity.commits.slice(0, 3) : activity.commits} />}
           {!activity && !failed && <p className={styles.status}>Loading the latest activity from GitHub…</p>}

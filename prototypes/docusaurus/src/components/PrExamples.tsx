@@ -100,7 +100,8 @@ export default function PrExamples(): ReactNode {
             onClick={() => setSelected(index)}>{label}</button>
         ))}
       </div>
-      <PrExample example={examples[selected]} />
+      {/* The key gives a new capture its own height at once, not after it loads. */}
+      <PrExample key={selected} example={examples[selected]} />
       <p className={styles.archiveNote}>
         Captured from PR #{samplePR.number} at {samplePR.revision} on December 29, 2026 (Hawaii time).
         The recommendation applies only to that revision.
