@@ -87,21 +87,18 @@ function PullList({pulls}: {pulls: Pull[]}): ReactNode {
   );
 }
 
-// Holds the feed's height until GitHub answers.
-function LoadingList({count}: {count: number}): ReactNode {
+// Stays behind the feed once GitHub answers, so the feed never gets shorter than its placeholder.
+function Placeholder({count, loading}: {count: number; loading: boolean}): ReactNode {
   return (
-    <>
-      <p className={styles.srOnly}>Loading the latest activity from GitHub…</p>
-      <ol className={styles.list} aria-hidden="true">
-        {Array.from({length: count}, (_, index) => (
-          <li key={index}>
-            <span className={`${styles.title} ${styles.placeholder}`}>The full title of a recently merged Shaka pull request</span>
-            <p className={styles.meta}><span className={styles.placeholder}>#1000 · merged 10 hours ago · Recommendation: Merge</span></p>
-            <div className={styles.chips}><a className={styles.placeholder}>Description, review and checkpoint</a></div>
-          </li>
-        ))}
-      </ol>
-    </>
+    <ol className={styles.list} style={{visibility: loading ? 'visible' : 'hidden'}} aria-hidden="true">
+      {Array.from({length: count}, (_, index) => (
+        <li key={index}>
+          <span className={`${styles.title} ${styles.placeholder}`}>The full title of a recently merged Shaka pull request</span>
+          <p className={styles.meta}><span className={styles.placeholder}>#1000 · merged 10 hours ago · Recommendation: Merge</span></p>
+          <div className={styles.chips}><a className={styles.placeholder}>Description, review and checkpoint</a></div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -181,10 +178,11 @@ export default function LiveShakaActivity({compact = false}: {compact?: boolean}
           </button>
         </div>
 
-        <div aria-live="polite">
+        <div className={styles.results} aria-live="polite">
+          <Placeholder count={compact ? 3 : 6} loading={!activity && !failed} />
           {activity && view === 'pulls' && <PullList pulls={compact ? activity.pulls.slice(0, 3) : activity.pulls} />}
           {activity && view === 'commits' && <CommitList commits={compact ? activity.commits.slice(0, 3) : activity.commits} />}
-          {!activity && !failed && <LoadingList count={compact ? 3 : 6} />}
+          {!activity && !failed && <p className={styles.srOnly}>Loading the latest activity from GitHub…</p>}
           {failed && (
             <p className={styles.status}>
               GitHub did not answer, possibly because of its hourly limit. Use the links below instead.

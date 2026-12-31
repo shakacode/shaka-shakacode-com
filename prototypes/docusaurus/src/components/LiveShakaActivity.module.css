@@ -118,6 +118,15 @@
   }
 }
 
+.results {
+  display: grid;
+}
+
+.results > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
 /* Placeholder text takes the same lines as a real entry, drawn as a bar. */
 .placeholder {
   border-radius: 0.3rem;
