@@ -39,7 +39,7 @@
 }
 
 .feed {
-  /* A typical entry, so the loading message reserves the height of the list. */
+  /* A typical entry, so the results reserve the height of a full list. */
   --row-height: 6.95rem;
   min-width: 0;
   padding: 1rem 1.25rem;
@@ -118,6 +118,10 @@
   .chips a {
     padding-block: 0.35rem;
   }
+}
+
+.results {
+  display: flow-root;
 }
 
 .status {
