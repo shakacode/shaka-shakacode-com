@@ -74,7 +74,20 @@ test("Algolia configuration selects the expected search implementation", async (
   await withAlgoliaEnv({ ALGOLIA_APP_ID: "app-id" }, async () => {
     await assert.rejects(
       () => loadSiteConfig({ siteDir }),
-      /Algolia search configuration is incomplete/
+      (error) => {
+        let current = error;
+        while (current) {
+          if (
+            /Algolia search configuration is incomplete/.test(
+              String(current?.message ?? current)
+            )
+          ) {
+            return true;
+          }
+          current = current?.cause;
+        }
+        return false;
+      }
     );
   });
 });
