@@ -1,0 +1,30 @@
+# Grouped weekly Dependabot updates for the Docusaurus site and GitHub Actions.
+# 3-day cooldown guards against freshly published releases being yanked.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/prototypes/docusaurus"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 3
+    groups:
+      docusaurus:
+        patterns:
+          - "@docusaurus/*"
+      docusaurus-dependencies:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 3
+    groups:
+      github-actions:
+        patterns:
+          - "*"

@@ -79,6 +79,9 @@ const config: Config = {
 
   future: {
     v4: true,
+    // Keep the webpack bundler; Docusaurus 3.10 enables fasterByDefault under
+    // v4: true, which requires adding @docusaurus/faster.
+    faster: false,
   },
 
   url: siteUrl,
